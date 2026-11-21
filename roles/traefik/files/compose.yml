@@ -14,9 +14,6 @@ services:
       - --entrypoints.metrics.address=:8082
       - --metrics.prometheus=true
       - --metrics.prometheus.entryPoint=metrics
-      - --tracing.otlp.http.endpoint=http://10.10.10.20:4318/v1/traces
-      - --tracing.serviceName=traefik
-      - --tracing.sampleRate=1.0
       - --accesslog=true
       - --accesslog.format=json
       - --providers.consulcatalog.endpoint.address=127.0.0.1:8500
