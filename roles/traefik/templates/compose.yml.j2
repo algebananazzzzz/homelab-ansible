@@ -7,6 +7,8 @@ services:
     command:
       - --api.dashboard=true
       - --ping=true
+      # Ping's default entrypoint takes :8080, which Pi-hole's web UI already holds on mgmt-01.
+      - --ping.entrypoint=metrics
       - --entrypoints.web.address=:80
       - --entrypoints.web.http.redirections.entrypoint.to=websecure
       - --entrypoints.web.http.redirections.entrypoint.scheme=https
@@ -37,7 +39,7 @@ services:
       - ./letsencrypt:/letsencrypt
       - /var/run/docker.sock:/var/run/docker.sock:ro
     healthcheck:
-      test: ["CMD", "traefik", "healthcheck", "--ping"]
+      test: ["CMD", "traefik", "healthcheck", "--ping", "--ping.entrypoint=metrics", "--entrypoints.metrics.address=:8082"]
       interval: 5s
       timeout: 3s
       retries: 12
