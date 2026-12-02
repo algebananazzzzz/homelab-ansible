@@ -44,7 +44,7 @@
   tags: mgmt
   roles:
     - tailscale
-    - komodo_core
+    - komodo/core
 
 - name: VM agents
   hosts: vm
@@ -58,4 +58,4 @@
   hosts: vm
   tags: komodo
   roles:
-    - komodo_periphery
+    - komodo/periphery
