@@ -1,0 +1,10 @@
+---
+- name: Write the cAdvisor stack
+  ansible.builtin.copy:
+    src: ./
+    dest: "{{ compose_root }}/cadvisor/"
+
+- name: Start cAdvisor
+  community.docker.docker_compose_v2:
+    project_src: "{{ compose_root }}/cadvisor"
+    wait: true

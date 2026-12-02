@@ -56,8 +56,8 @@
   hosts: vm
   tags: agents
   roles:
-    - ca_trust
-    - observability
+    - cadvisor
+    - fluent_bit
     - node_exporter
 
 - name: Komodo Periphery

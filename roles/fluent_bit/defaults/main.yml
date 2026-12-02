@@ -1,0 +1,3 @@
+---
+# Loki's address; it listens on 3100.
+fluent_bit_loki_host: ""

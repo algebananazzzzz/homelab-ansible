@@ -1,17 +1,7 @@
 ---
-- name: Write the cAdvisor stack
-  ansible.builtin.copy:
-    src: cadvisor/
-    dest: "{{ compose_root }}/cadvisor/"
-
-- name: Start cAdvisor
-  community.docker.docker_compose_v2:
-    project_src: "{{ compose_root }}/cadvisor"
-    wait: true
-
 - name: Write the Fluent Bit stack
   ansible.builtin.copy:
-    src: fluent-bit/
+    src: ./
     dest: "{{ compose_root }}/fluent-bit/"
   register: fluent_bit_stack
 

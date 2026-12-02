@@ -37,7 +37,7 @@ pipeline:
   outputs:
     - name: loki
       match: journal
-      host: 10.10.10.20
+      host: {{ fluent_bit_loki_host }}
       port: 3100
       labels: host={{ inventory_hostname }}, unit=$_SYSTEMD_UNIT, compose_project=$COM_DOCKER_COMPOSE_PROJECT, compose_service=$COM_DOCKER_COMPOSE_SERVICE
       structured_metadata: container=$CONTAINER_NAME, level=$level

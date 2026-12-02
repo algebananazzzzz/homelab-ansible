@@ -3,6 +3,7 @@ ansible_host: "{{ vm_definition.address }}"
 ansible_ssh_common_args: -o ProxyCommand="ssh -p 2222 song@{{ hostvars['hv-01'].ansible_host }} nc %h %p"
 compose_root: /opt/compose
 komodo_core_address: ws://10.10.10.10:9120
+fluent_bit_loki_host: 10.10.10.10
 
 consul_services:
   - { name: cadvisor, port: 8081, metrics_path: /metrics }
