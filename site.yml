@@ -39,9 +39,9 @@
   roles:
     - traefik
 
-- name: Edge
-  hosts: svc-proxy-01
-  tags: edge
+- name: Tunnel
+  hosts: svc-apps-01
+  tags: tunnel
   roles:
     - cloudflared
 

@@ -1,0 +1,6 @@
+---
+cloudflared_account_id: ""
+cloudflared_tunnel_id: ""
+# Where every listed hostname is sent; anything else gets a 404 from cloudflared itself.
+cloudflared_origin: ""
+cloudflared_ingress: []
