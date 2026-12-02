@@ -22,14 +22,33 @@ router_input_rules:
   - iifname "br-lab" ct state established,related accept
   - iifname "br-lab" udp dport 67 accept
   - iifname "br-lab" drop
-# Lab VMs run code their owners control, so they get the internet and each other but nothing else at home.
-# Connections into the lab from other networks still work, because their replies are established traffic.
+# LAN traffic keeps VM addresses; the home router has a static route for 10.10.0.0/16 via hv-01.
+router_nat_exclude: [192.168.0.0/16]
+# The chain stays policy accept because hv-01's own Docker forwards through it too; the closing two rules
+# drop whatever reaches or leaves the homelab bridges without a rule above.
 router_forward_rules:
-  - iifname "br-lab" ct state established,related accept
-  # br_netfilter passes bridged frames through this hook, so this keeps lab VMs talking to each other.
+  - ct state established,related accept
+  # br_netfilter passes bridged frames through this hook, so traffic between VMs on one bridge needs accepting.
+  - iifname "br-mgmt" oifname "br-mgmt" accept
+  - iifname "br-svc" oifname "br-svc" accept
   - iifname "br-lab" oifname "br-lab" accept
-  - iifname "br-lab" ip daddr { 10.0.0.0/8, 100.64.0.0/10, 172.16.0.0/12, 192.168.0.0/16 } drop
-  - iifname "br-lab" meta nfproto ipv6 drop
+  # Lab VMs run code their owners control, so they get the internet and each other but nothing else at home.
+  - iifname "br-lab" oifname "{{ router_uplink }}" ip daddr != { 10.0.0.0/8, 100.64.0.0/10, 172.16.0.0/12, 192.168.0.0/16 } accept
+  # Management manages: mgmt-01 reaches every zone and the LAN.
+  - iifname "br-mgmt" ip saddr 10.10.10.0/24 accept
+  - iifname "br-mgmt" ip saddr 100.64.0.0/10 oifname "br-svc" tcp dport { 22, 443 } accept
+  # Tailnet devices using mgmt-01 as their exit node.
+  - iifname "br-mgmt" ip saddr 100.64.0.0/10 oifname "{{ router_uplink }}" ip daddr != 192.168.0.0/16 accept
+  # The services zone reaches management only for DNS, log shipping and Periphery dialling Core.
+  - iifname "br-svc" oifname "br-mgmt" ip daddr 10.10.10.10 udp dport 53 accept
+  - iifname "br-svc" oifname "br-mgmt" ip daddr 10.10.10.10 tcp dport { 53, 3100, 9120 } accept
+  # The media apps publish ports on hv-01, which Docker forwards to their containers.
+  - iifname "br-svc" ct original ip daddr 10.10.20.1 accept
+  - iifname "br-svc" oifname "{{ router_uplink }}" ip daddr != 192.168.0.0/16 accept
+  # Tailnet devices at home reach the subnet router directly over the LAN instead of through a relay.
+  - iifname "{{ router_uplink }}" ip saddr 192.168.0.0/16 ip daddr 10.10.10.10 udp dport 41641 accept
+  - iifname { "br-mgmt", "br-svc", "br-lab" } drop
+  - oifname { "br-mgmt", "br-svc", "br-lab" } drop
 # Tailscale on mgmt-01 keeps tailnet source addresses, so replies to them must go back through it,
 # and exit-node traffic from the tailnet needs masquerading here.
 router_nat_sources: [10.10.0.0/16, 100.64.0.0/10]
