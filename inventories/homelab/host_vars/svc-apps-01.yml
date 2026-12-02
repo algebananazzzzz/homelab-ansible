@@ -4,7 +4,7 @@ vm_definition:
   network: br-svc
   mac: '52:54:00:20:00:13'
   address: 10.10.20.30
-  memory_mb: 6144
+  memory_mb: 8192
   vcpus: 4
   disk_gb: 30
 backup_job: volumes
