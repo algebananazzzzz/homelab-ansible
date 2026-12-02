@@ -1,3 +1,2 @@
 ---
-# Loki's address; it listens on 3100.
 fluent_bit_loki_host: "{{ undef(hint='fluent_bit_loki_host is required') }}"

@@ -17,7 +17,6 @@ http:
 {% endif %}
 {% endfor %}
   middlewares:
-    # Docker labels on this host reference it as admin-auth@file.
     admin-auth:
       basicAuth:
         users:

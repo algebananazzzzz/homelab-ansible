@@ -17,10 +17,8 @@ services:
       - --entrypoints.websecure.http.tls.domains[{{ loop.index0 }}].sans={{ domain.sans | join(',') }}
 {% endfor %}
 {% if traefik_public_entrypoint %}
-      # Routers opt into public exposure by listing this entrypoint; it serves the certificates websecure obtained.
       - --entrypoints.public.address=127.0.0.1:8443
       - --entrypoints.public.http.tls=true
-      # cloudflared is the only client here, and it passes the visitor's address in X-Forwarded-For.
       - --entrypoints.public.forwardedheaders.trustedips=127.0.0.1/32
 {% endif %}
       - --entrypoints.metrics.address=:8082

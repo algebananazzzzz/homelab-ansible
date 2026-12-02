@@ -12,7 +12,6 @@ traefik_domains:
   - { main: algebananazzzzz.com, sans: ["*.algebananazzzzz.com", "*.home.algebananazzzzz.com"] }
 traefik_public_entrypoint: true
 traefik_dashboard_host: traefik.home.algebananazzzzz.com
-# The media apps run on hv-01 itself; its br-svc address keeps their traffic inside the services zone.
 traefik_file_routes:
   - { name: jellyfin, host: jellyfin.home.algebananazzzzz.com, url: "http://10.10.20.1:8096" }
   - { name: jellyseerr, host: jellyseerr.home.algebananazzzzz.com, url: "http://10.10.20.1:5055" }
@@ -25,5 +24,5 @@ traefik_file_routes:
 cloudflared_account_id: 5ca1b03dd7b0c9421ee9b410e5e9238d
 cloudflared_tunnel_id: 9368815a-452c-4697-aff7-9d5940d6ee9a
 cloudflared_origin: https://127.0.0.1:8443
-# Every name goes to Traefik's public entrypoint; only routers labelled with it answer, the rest get a 404.
+# Traefik labels decide exposure: a name without a public router gets a 404.
 cloudflared_ingress: ["*.algebananazzzzz.com"]

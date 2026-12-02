@@ -1,3 +1,2 @@
 ---
-# The URL people open Komodo at; Komodo builds its links from it.
 komodo_host: "{{ undef(hint='komodo_host is required') }}"

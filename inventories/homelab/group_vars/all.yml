@@ -9,7 +9,6 @@ vm_authorized_keys:
 
 # Secrets come from the controller's environment, which make loads from the uncommitted .env.
 admin_password: "{{ lookup('ansible.builtin.env', 'ADMIN_PASSWORD', default=undef()) }}"
-# An htpasswd line, admin:$2y$..., for Traefik's basic auth.
 admin_password_bcrypt: "{{ lookup('ansible.builtin.env', 'ADMIN_PASSWORD_BCRYPT', default=undef()) }}"
 cloudflare_dns_token: "{{ lookup('ansible.builtin.env', 'CLOUDFLARE_DNS_TOKEN', default=undef()) }}"
 cloudflare_tunnel_secret: "{{ lookup('ansible.builtin.env', 'CLOUDFLARE_TUNNEL_SECRET', default=undef()) }}"

@@ -18,7 +18,6 @@ traefik_file_routes:
 
 pihole_listen: 10.10.10.10
 pihole_password: "{{ admin_password }}"
-# Tailnet devices and the VMs resolve the whole zone here, so a new service needs no record.
 pihole_dnsmasq:
   - local=/home.arpa/
   - host-record=hv-01.home.arpa,10.10.10.1

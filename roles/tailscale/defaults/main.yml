@@ -1,5 +1,4 @@
 ---
 tailscale_routes: []
 tailscale_exit_node: false
-# Off keeps tailnet source addresses, which needs a return route for 100.64.0.0/10 on the subnet's gateway.
 tailscale_snat: true

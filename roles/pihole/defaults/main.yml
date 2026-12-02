@@ -1,6 +1,4 @@
 ---
-# The address Pi-hole answers DNS on; this host resolves through it too.
 pihole_listen: "{{ undef(hint='pihole_listen is required') }}"
 pihole_password: "{{ undef(hint='pihole_password is required') }}"
-# Lines written to dnsmasq as they are: records, address overrides, forwards.
 pihole_dnsmasq: []
