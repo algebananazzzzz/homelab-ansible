@@ -18,3 +18,20 @@ traefik_file_routes:
   - { name: komodo, host: komodo.ops.algebananazzzzz.com, url: "http://127.0.0.1:9120" }
   - { name: pihole, host: pihole.ops.algebananazzzzz.com, url: "http://127.0.0.1:8080" }
   - { name: ugos, host: ugos.ops.algebananazzzzz.com, url: "https://10.10.10.1:9443", insecure: true }
+
+pihole_listen: 10.10.10.10
+pihole_password: "{{ admin_password }}"
+# Tailnet devices and the VMs resolve the whole zone here, so a new service needs no record.
+pihole_dnsmasq:
+  - local=/home.arpa/
+  - host-record=hv-01.home.arpa,10.10.10.1
+  - host-record=mgmt-01.home.arpa,10.10.10.10
+  - host-record=svc-apps-01.home.arpa,10.10.20.30
+  - host-record=svc-db-01.home.arpa,10.10.20.20
+  - address=/algebananazzzzz.com/10.10.20.30
+  - address=/ops.algebananazzzzz.com/10.10.10.10
+  # Upstream would otherwise answer AAAA with Cloudflare's addresses and bypass the split.
+  - filter-AAAA
+  - server=/lab.home.arpa/10.10.30.1
+  # Stacks resolve .consul until the cutover removes it.
+  - server=/consul/10.10.20.10#8600

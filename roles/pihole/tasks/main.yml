@@ -1,8 +1,17 @@
 ---
 - name: Write the Pi-hole stack
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ compose_root }}/pihole/compose.yml"
+
+- name: Write the web password
   ansible.builtin.copy:
-    src: compose.yml
-    dest: "{{ compose_root }}/pihole/"
+    # Single quotes stop Compose from expanding a $ in the password.
+    content: "PIHOLE_PASSWORD='{{ pihole_password }}'\n"
+    dest: "{{ compose_root }}/pihole/.env"
+    mode: "0600"
+  register: pihole_env
+  no_log: true
 
 - name: Write the local DNS records
   ansible.builtin.template:
@@ -15,7 +24,7 @@
     project_src: "{{ compose_root }}/pihole"
     wait: true
     # dnsmasq reads its configuration only at startup.
-    recreate: "{{ 'always' if pihole_records.changed else 'auto' }}"
+    recreate: "{{ 'always' if pihole_records.changed or pihole_env.changed else 'auto' }}"
 
 # DHCP hands mgmt-01 a public resolver, since Pi-hole doesn't exist when it first boots.
 - name: Resolve through this host's Pi-hole
@@ -27,7 +36,7 @@
 
       [Network]
       DHCP=ipv4
-      DNS=10.10.10.10
+      DNS={{ pihole_listen }}
       Domains=~.
 
       [DHCPv4]
