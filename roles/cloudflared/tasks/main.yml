@@ -1,26 +1,20 @@
 ---
+- name: Create the cloudflared stack directory
+  ansible.builtin.file:
+    path: "{{ compose_root }}/cloudflared"
+    state: directory
+
 - name: Write the cloudflared stack
-  ansible.builtin.copy:
-    src: compose.yml
-    dest: "{{ compose_root }}/cloudflared/"
-  register: cloudflared_stack
-
-- name: Write the ingress rules
   ansible.builtin.template:
-    src: config.yml.j2
-    dest: "{{ compose_root }}/cloudflared/config.yml"
-  register: cloudflared_config
-
-- name: Write the tunnel credentials
-  ansible.builtin.copy:
-    content: "{{ {'AccountTag': cloudflared_account_id, 'TunnelSecret': cloudflare_tunnel_secret, 'TunnelID': cloudflared_tunnel_id} | to_json }}"
-    dest: "{{ compose_root }}/cloudflared/credentials.json"
-    mode: "0600"
-  register: cloudflared_credentials
-  no_log: true
+    src: "{{ item }}.j2"
+    dest: "{{ compose_root }}/cloudflared/{{ item }}"
+    mode: "{{ '0600' if item == 'credentials.json' else '0644' }}"
+  loop: [compose.yml, config.yml, credentials.json]
+  no_log: "{{ item == 'credentials.json' }}"
+  register: cloudflared_stack
 
 - name: Start cloudflared
   community.docker.docker_compose_v2:
     project_src: "{{ compose_root }}/cloudflared"
     wait: true
-    recreate: "{{ 'always' if cloudflared_stack.changed or cloudflared_config.changed or cloudflared_credentials.changed else 'auto' }}"
+    recreate: "{{ 'always' if cloudflared_stack is changed else 'auto' }}"
