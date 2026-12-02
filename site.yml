@@ -33,11 +33,16 @@
   roles:
     - consul
 
+- name: Traefik
+  hosts: mgmt-01,svc-apps-01
+  tags: traefik
+  roles:
+    - traefik
+
 - name: Edge
   hosts: svc-proxy-01
   tags: edge
   roles:
-    - traefik
     - cloudflared
 
 - name: Management

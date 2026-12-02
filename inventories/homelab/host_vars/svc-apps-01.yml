@@ -8,3 +8,17 @@ vm_definition:
   vcpus: 4
   disk_gb: 30
 backup_job: volumes
+
+traefik_domains:
+  - { main: algebananazzzzz.com, sans: ["*.algebananazzzzz.com", "*.home.algebananazzzzz.com"] }
+traefik_public_entrypoint: true
+traefik_dashboard_host: traefik.home.algebananazzzzz.com
+# The media apps run on hv-01 itself; its br-svc address keeps their traffic inside the services zone.
+traefik_file_routes:
+  - { name: jellyfin, host: jellyfin.home.algebananazzzzz.com, url: "http://10.10.20.1:8096" }
+  - { name: jellyseerr, host: jellyseerr.home.algebananazzzzz.com, url: "http://10.10.20.1:5055" }
+  - { name: radarr, host: radarr.home.algebananazzzzz.com, url: "http://10.10.20.1:7878" }
+  - { name: sonarr, host: sonarr.home.algebananazzzzz.com, url: "http://10.10.20.1:8989" }
+  - { name: lidarr, host: lidarr.home.algebananazzzzz.com, url: "http://10.10.20.1:8686" }
+  - { name: bazarr, host: bazarr.home.algebananazzzzz.com, url: "http://10.10.20.1:6767" }
+  - { name: prowlarr, host: prowlarr.home.algebananazzzzz.com, url: "http://10.10.20.1:9696" }

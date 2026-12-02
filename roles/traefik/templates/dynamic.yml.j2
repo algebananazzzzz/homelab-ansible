@@ -1,0 +1,37 @@
+http:
+  routers:
+{% if traefik_dashboard_host %}
+    dashboard:
+      entryPoints: [websecure]
+      rule: Host(`{{ traefik_dashboard_host }}`)
+      service: api@internal
+      middlewares: [admin-auth]
+{% endif %}
+{% for route in traefik_file_routes %}
+    {{ route.name }}:
+      entryPoints: [websecure]
+      rule: Host(`{{ route.host }}`)
+      service: {{ route.name }}
+{% if route.auth | default(false) %}
+      middlewares: [admin-auth]
+{% endif %}
+{% endfor %}
+  middlewares:
+    # Docker labels on this host reference it as admin-auth@file.
+    admin-auth:
+      basicAuth:
+        users:
+          - "{{ admin_password_bcrypt }}"
+  serversTransports:
+    self-signed:
+      insecureSkipVerify: true
+  services:
+{% for route in traefik_file_routes %}
+    {{ route.name }}:
+      loadBalancer:
+{% if route.insecure | default(false) %}
+        serversTransport: self-signed
+{% endif %}
+        servers:
+          - url: {{ route.url }}
+{% endfor %}

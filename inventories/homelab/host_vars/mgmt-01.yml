@@ -10,3 +10,11 @@ vm_definition:
 backup_job: mongo
 consul_host_services:
   - { name: komodo, port: 9120, hostnames: [komodo.ops.home.arpa], health_path: /version }
+
+traefik_domains:
+  - { main: ops.algebananazzzzz.com, sans: ["*.ops.algebananazzzzz.com"] }
+traefik_dashboard_host: traefik.ops.algebananazzzzz.com
+traefik_file_routes:
+  - { name: komodo, host: komodo.ops.algebananazzzzz.com, url: "http://127.0.0.1:9120" }
+  - { name: pihole, host: pihole.ops.algebananazzzzz.com, url: "http://127.0.0.1:8080" }
+  - { name: ugos, host: ugos.ops.algebananazzzzz.com, url: "https://10.10.10.1:9443", insecure: true }

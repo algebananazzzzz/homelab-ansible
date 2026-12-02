@@ -1,0 +1,8 @@
+---
+# Certificates for the websecure entrypoint, each {main, sans}.
+traefik_domains: []
+# Adds the public entrypoint on 127.0.0.1:8443 that only cloudflared on the same host reaches.
+traefik_public_entrypoint: false
+traefik_dashboard_host: ""
+# Routes to services Docker labels cannot describe, each {name, host, url, insecure?, auth?}.
+traefik_file_routes: []

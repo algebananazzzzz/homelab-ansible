@@ -1,0 +1,47 @@
+name: traefik
+
+services:
+  traefik:
+    container_name: traefik
+    image: traefik:v3.7.13
+    command:
+      - --api.dashboard=true
+      - --ping=true
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.websecure.address=:443
+      - --entrypoints.websecure.http.tls.certresolver=letsencrypt
+{% for domain in traefik_domains %}
+      - --entrypoints.websecure.http.tls.domains[{{ loop.index0 }}].main={{ domain.main }}
+      - --entrypoints.websecure.http.tls.domains[{{ loop.index0 }}].sans={{ domain.sans | join(',') }}
+{% endfor %}
+{% if traefik_public_entrypoint %}
+      # Routers opt into public exposure by listing this entrypoint; it serves the certificates websecure obtained.
+      - --entrypoints.public.address=127.0.0.1:8443
+      - --entrypoints.public.http.tls=true
+      # cloudflared is the only client here, and it passes the visitor's address in X-Forwarded-For.
+      - --entrypoints.public.forwardedheaders.trustedips=127.0.0.1/32
+{% endif %}
+      - --entrypoints.metrics.address=:8082
+      - --metrics.prometheus=true
+      - --metrics.prometheus.entryPoint=metrics
+      - --accesslog=true
+      - --accesslog.format=json
+      - --providers.docker.exposedbydefault=false
+      - --providers.file.filename=/etc/traefik/dynamic.yml
+      - --providers.file.watch=true
+      - --certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json
+      - --certificatesresolvers.letsencrypt.acme.dnschallenge.provider=cloudflare
+    env_file: .env
+    network_mode: host
+    volumes:
+      - ./dynamic.yml:/etc/traefik/dynamic.yml:ro
+      - ./letsencrypt:/letsencrypt
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    healthcheck:
+      test: ["CMD", "traefik", "healthcheck", "--ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped

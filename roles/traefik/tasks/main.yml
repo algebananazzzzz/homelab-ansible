@@ -1,53 +1,28 @@
 ---
-- name: Install the certificate module dependency
-  ansible.builtin.apt:
-    name: python3-cryptography
-
-- name: Create the certificate directory
+- name: Create the certificate store
   ansible.builtin.file:
-    path: "{{ compose_root }}/traefik/certs"
+    path: "{{ compose_root }}/traefik/letsencrypt"
     state: directory
-    mode: "0750"
-
-- name: Create the server key
-  community.crypto.openssl_privatekey:
-    path: "{{ compose_root }}/traefik/certs/server.key"
-    size: 2048
-
-- name: Describe the server certificate
-  community.crypto.openssl_csr_pipe:
-    privatekey_path: "{{ compose_root }}/traefik/certs/server.key"
-    common_name: home.arpa
-    subject_alt_name:
-      - DNS:home.arpa
-      - DNS:auth.home.arpa
-      - DNS:*.svc.home.arpa
-      - DNS:*.ops.home.arpa
-      - DNS:*.media.home.arpa
-      - DNS:*.algebananazzzzz.com
-  register: server_csr
-  changed_when: false
-
-- name: Sign the server certificate with the internal CA
-  community.crypto.x509_certificate:
-    path: "{{ compose_root }}/traefik/certs/server.crt"
-    csr_content: "{{ server_csr.csr }}"
-    privatekey_path: "{{ compose_root }}/traefik/certs/server.key"
-    provider: ownca
-    ownca_content: "{{ internal_ca_certificate }}"
-    ownca_privatekey_content: "{{ internal_ca_key }}"
-  register: server_certificate
+    mode: "0700"
 
 - name: Write the Traefik stack
-  ansible.builtin.copy:
-    src: "{{ item }}"
-    dest: "{{ compose_root }}/traefik/"
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "{{ compose_root }}/traefik/{{ item }}"
   loop: [compose.yml, dynamic.yml]
   register: traefik_stack
 
+- name: Write the Cloudflare token for the DNS challenge
+  ansible.builtin.copy:
+    content: "CF_DNS_API_TOKEN={{ cloudflare_dns_token }}\n"
+    dest: "{{ compose_root }}/traefik/.env"
+    mode: "0600"
+  register: traefik_env
+  no_log: true
+
+# A bind-mounted file keeps its old inode when the template replaces it, so Traefik's file watch misses the change.
 - name: Start Traefik
   community.docker.docker_compose_v2:
     project_src: "{{ compose_root }}/traefik"
     wait: true
-    # A bind-mounted file that Ansible replaces keeps its old content in the container until it is recreated.
-    recreate: "{{ 'always' if traefik_stack.changed or server_certificate.changed else 'auto' }}"
+    recreate: "{{ 'always' if traefik_stack.changed or traefik_env.changed else 'auto' }}"
