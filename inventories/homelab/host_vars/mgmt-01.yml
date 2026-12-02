@@ -9,12 +9,12 @@ vm_definition:
   disk_gb: 50
 
 traefik_domains:
-  - { main: ops.algebananazzzzz.com, sans: ["*.ops.algebananazzzzz.com"] }
-traefik_dashboard_host: traefik.ops.algebananazzzzz.com
+  - { main: mgmt.internal.algebananazzzzz.com, sans: ["*.mgmt.internal.algebananazzzzz.com"] }
+traefik_dashboard_host: traefik.mgmt.internal.algebananazzzzz.com
 traefik_file_routes:
-  - { name: komodo, host: komodo.ops.algebananazzzzz.com, url: "http://127.0.0.1:9120" }
-  - { name: pihole, host: pihole.ops.algebananazzzzz.com, url: "http://127.0.0.1:8080" }
-  - { name: ugos, host: ugos.ops.algebananazzzzz.com, url: "https://10.10.10.1:9443", insecure: true }
+  - { name: komodo, host: komodo.mgmt.internal.algebananazzzzz.com, url: "http://127.0.0.1:9120" }
+  - { name: pihole, host: pihole.mgmt.internal.algebananazzzzz.com, url: "http://127.0.0.1:8080" }
+  - { name: ugos, host: ugos.mgmt.internal.algebananazzzzz.com, url: "https://10.10.10.1:9443", insecure: true }
 
 pihole_listen: 10.10.10.10
 pihole_password: "{{ admin_password }}"
@@ -25,12 +25,12 @@ pihole_dnsmasq:
   - host-record=svc-apps-01.home.arpa,10.10.20.30
   - host-record=svc-db-01.home.arpa,10.10.20.20
   - address=/algebananazzzzz.com/10.10.20.30
-  - address=/ops.algebananazzzzz.com/10.10.10.10
+  - address=/mgmt.internal.algebananazzzzz.com/10.10.10.10
   # Upstream would otherwise answer AAAA with Cloudflare's addresses and bypass the split.
   - filter-AAAA
   - server=/lab.home.arpa/10.10.30.1
 
-komodo_host: https://komodo.ops.algebananazzzzz.com
+komodo_host: https://komodo.mgmt.internal.algebananazzzzz.com
 
 tailscale_routes: [10.10.10.0/24, 10.10.20.0/24]
 tailscale_exit_node: true

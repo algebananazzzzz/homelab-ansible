@@ -9,17 +9,17 @@ vm_definition:
   disk_gb: 30
 
 traefik_domains:
-  - { main: algebananazzzzz.com, sans: ["*.algebananazzzzz.com", "*.home.algebananazzzzz.com"] }
+  - { main: algebananazzzzz.com, sans: ["*.algebananazzzzz.com", "*.svc.internal.algebananazzzzz.com"] }
 traefik_public_entrypoint: true
-traefik_dashboard_host: traefik.home.algebananazzzzz.com
+traefik_dashboard_host: traefik.svc.internal.algebananazzzzz.com
 traefik_file_routes:
-  - { name: jellyfin, host: jellyfin.home.algebananazzzzz.com, url: "http://10.10.20.1:8096" }
-  - { name: jellyseerr, host: jellyseerr.home.algebananazzzzz.com, url: "http://10.10.20.1:5055" }
-  - { name: radarr, host: radarr.home.algebananazzzzz.com, url: "http://10.10.20.1:7878" }
-  - { name: sonarr, host: sonarr.home.algebananazzzzz.com, url: "http://10.10.20.1:8989" }
-  - { name: lidarr, host: lidarr.home.algebananazzzzz.com, url: "http://10.10.20.1:8686" }
-  - { name: bazarr, host: bazarr.home.algebananazzzzz.com, url: "http://10.10.20.1:6767" }
-  - { name: prowlarr, host: prowlarr.home.algebananazzzzz.com, url: "http://10.10.20.1:9696" }
+  - { name: jellyfin, host: jellyfin.svc.internal.algebananazzzzz.com, url: "http://10.10.20.1:8096" }
+  - { name: jellyseerr, host: jellyseerr.svc.internal.algebananazzzzz.com, url: "http://10.10.20.1:5055" }
+  - { name: radarr, host: radarr.svc.internal.algebananazzzzz.com, url: "http://10.10.20.1:7878" }
+  - { name: sonarr, host: sonarr.svc.internal.algebananazzzzz.com, url: "http://10.10.20.1:8989" }
+  - { name: lidarr, host: lidarr.svc.internal.algebananazzzzz.com, url: "http://10.10.20.1:8686" }
+  - { name: bazarr, host: bazarr.svc.internal.algebananazzzzz.com, url: "http://10.10.20.1:6767" }
+  - { name: prowlarr, host: prowlarr.svc.internal.algebananazzzzz.com, url: "http://10.10.20.1:9696" }
 
 cloudflared_account_id: 5ca1b03dd7b0c9421ee9b410e5e9238d
 cloudflared_tunnel_id: 9368815a-452c-4697-aff7-9d5940d6ee9a
