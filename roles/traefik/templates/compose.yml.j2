@@ -19,7 +19,6 @@ services:
 {% if traefik_public_entrypoint %}
       - --entrypoints.public.address=127.0.0.1:8443
       - --entrypoints.public.http.tls=true
-      - --entrypoints.public.forwardedheaders.trustedips=127.0.0.1/32
 {% endif %}
       - --entrypoints.metrics.address=:8082
       - --metrics.prometheus=true

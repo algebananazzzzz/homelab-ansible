@@ -1,8 +1,0 @@
----
-router_uplink: eth0
-router_nat_sources: [10.10.0.0/16]
-router_nat_exclude: []
-router_forward_policy: accept
-router_forward_rules: []
-router_input_rules: []
-router_routes: []

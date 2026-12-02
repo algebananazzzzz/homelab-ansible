@@ -1,4 +1,0 @@
----
-tailscale_routes: []
-tailscale_exit_node: false
-tailscale_snat: true

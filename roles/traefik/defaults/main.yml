@@ -1,5 +1,2 @@
 ---
-traefik_domains: []
 traefik_public_entrypoint: false
-traefik_dashboard_host: ""
-traefik_file_routes: []

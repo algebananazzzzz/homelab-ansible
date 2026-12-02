@@ -1,2 +1,0 @@
----
-fluent_bit_loki_host: "{{ undef(hint='fluent_bit_loki_host is required') }}"

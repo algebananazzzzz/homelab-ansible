@@ -1,2 +1,0 @@
----
-komodo_core_address: "{{ undef(hint='komodo_core_address is required') }}"

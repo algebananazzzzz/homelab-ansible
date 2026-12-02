@@ -41,11 +41,8 @@
       - set
       - --advertise-routes={{ tailscale_routes | join(',') }}
       - --advertise-exit-node={{ tailscale_exit_node | lower }}
-      - --snat-subnet-routes={{ tailscale_snat | lower }}
   vars:
     tailscale_current: "{{ tailscale_preferences.stdout | from_json }}"
     # Tailscale records the exit node as the two default routes.
     tailscale_wanted_routes: "{{ (tailscale_routes + (['0.0.0.0/0', '::/0'] if tailscale_exit_node else [])) | sort }}"
-  when: >-
-    tailscale_current.AdvertiseRoutes | default([], true) | sort != tailscale_wanted_routes
-    or tailscale_current.NoSNAT | default(false) != (not tailscale_snat)
+  when: tailscale_current.AdvertiseRoutes | default([], true) | sort != tailscale_wanted_routes
