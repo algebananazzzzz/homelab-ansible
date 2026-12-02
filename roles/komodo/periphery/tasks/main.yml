@@ -1,22 +1,20 @@
 ---
-- name: Create the Periphery directory
+- name: Create the Periphery stack directory
   ansible.builtin.file:
     path: "{{ compose_root }}/komodo-periphery"
     state: directory
 
 - name: Write the Periphery stack
   ansible.builtin.template:
-    src: compose.yml.j2
-    dest: "{{ compose_root }}/komodo-periphery/compose.yml"
-
-- name: Write the onboarding key
-  ansible.builtin.copy:
-    content: PERIPHERY_ONBOARDING_KEY={{ komodo_secrets.onboarding_key }}
-    dest: "{{ compose_root }}/komodo-periphery/.env"
-    mode: "0600"
-  no_log: true
+    src: "{{ item }}.j2"
+    dest: "{{ compose_root }}/komodo-periphery/{{ item }}"
+    mode: "{{ '0600' if item == '.env' else '0644' }}"
+  loop: [compose.yml, .env]
+  no_log: "{{ item == '.env' }}"
+  register: komodo_periphery_stack
 
 - name: Start Periphery
   community.docker.docker_compose_v2:
     project_src: "{{ compose_root }}/komodo-periphery"
     wait: true
+    recreate: "{{ 'always' if komodo_periphery_stack is changed else 'auto' }}"

@@ -1,23 +1,23 @@
 ---
-- name: Write the Komodo stack
-  ansible.builtin.template:
-    src: compose.yml.j2
-    dest: "{{ compose_root }}/komodo/compose.yml"
+- name: Create the Komodo Core stack directory
+  ansible.builtin.file:
+    path: "{{ compose_root }}/komodo"
+    state: directory
 
-- name: Write the Komodo secrets
-  ansible.builtin.copy:
-    content: |
-      KOMODO_DATABASE_PASSWORD={{ komodo_secrets.database_password }}
-      KOMODO_JWT_SECRET={{ komodo_secrets.jwt_secret }}
-      KOMODO_INIT_ADMIN_PASSWORD={{ admin_password }}
-    dest: "{{ compose_root }}/komodo/.env"
-    mode: "0600"
-  no_log: true
+- name: Write the Komodo Core stack
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "{{ compose_root }}/komodo/{{ item }}"
+    mode: "{{ '0600' if item == '.env' else '0644' }}"
+  loop: [compose.yml, .env]
+  no_log: "{{ item == '.env' }}"
+  register: komodo_core_stack
 
 - name: Start Komodo Core
   community.docker.docker_compose_v2:
     project_src: "{{ compose_root }}/komodo"
     wait: true
+    recreate: "{{ 'always' if komodo_core_stack is changed else 'auto' }}"
 
 - name: Log in to Komodo Core
   ansible.builtin.uri:
