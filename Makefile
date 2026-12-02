@@ -1,5 +1,5 @@
 SHELL := bash
-# Sourced rather than included, since make cannot parse the multi-line CA key.
+# Sourced rather than included, since make would expand the $ in the bcrypt hash.
 ENV := set -a && source .env && set +a &&
 PLAYBOOK := $(ENV) .venv/bin/ansible-playbook site.yml
 TERRAFORM := $(ENV) .venv/bin/terraform -chdir=infra

@@ -1,5 +1,5 @@
 output "backup_bucket" {
-  description = "Must match backup_bucket in roles/backup/vars/main.yml."
+  description = "Bucket the DR plan's backups write to."
   value       = aws_s3_bucket.restic.bucket
 }
 

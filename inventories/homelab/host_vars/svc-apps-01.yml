@@ -7,7 +7,6 @@ vm_definition:
   memory_mb: 8192
   vcpus: 4
   disk_gb: 30
-backup_job: volumes
 
 traefik_domains:
   - { main: algebananazzzzz.com, sans: ["*.algebananazzzzz.com", "*.home.algebananazzzzz.com"] }

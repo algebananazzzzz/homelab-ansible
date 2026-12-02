@@ -2,7 +2,6 @@
 # -e via_lan=true while the workstation has no Tailscale route to 10.10.10.0/24, such as on a fresh build.
 ansible_host: "{{ '192.168.50.39' if via_lan | default(false) | bool else '10.10.10.1' }}"
 ansible_port: 2222
-backup_job: lab-vms
 
 networks:
   - name: br-mgmt

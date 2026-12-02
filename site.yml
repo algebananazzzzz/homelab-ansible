@@ -27,12 +27,6 @@
   roles:
     - guest
 
-- name: Consul
-  hosts: vm
-  tags: consul
-  roles:
-    - consul
-
 - name: Traefik
   hosts: mgmt-01,svc-apps-01
   tags: traefik
@@ -61,23 +55,7 @@
     - node_exporter
 
 - name: Komodo Periphery
-  hosts: mgmt-01,mgmt-obs-01,svc-db-01,svc-apps-01
+  hosts: vm
   tags: komodo
   roles:
     - komodo_periphery
-
-- name: Backup
-  hosts: backup
-  tags: backup
-  roles:
-    - backup
-
-# restic prune locks the whole repository, so one host runs it.
-- name: Backup prune
-  hosts: svc-db-01
-  tags: backup
-  tasks:
-    - name: Install the weekly prune
-      ansible.builtin.include_role:
-        name: backup
-        tasks_from: prune

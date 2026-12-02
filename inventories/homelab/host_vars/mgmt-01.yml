@@ -7,9 +7,6 @@ vm_definition:
   memory_mb: 6144
   vcpus: 4
   disk_gb: 50
-backup_job: mongo
-consul_host_services:
-  - { name: komodo, port: 9120, hostnames: [komodo.ops.home.arpa], health_path: /version }
 
 traefik_domains:
   - { main: ops.algebananazzzzz.com, sans: ["*.ops.algebananazzzzz.com"] }
@@ -33,8 +30,6 @@ pihole_dnsmasq:
   # Upstream would otherwise answer AAAA with Cloudflare's addresses and bypass the split.
   - filter-AAAA
   - server=/lab.home.arpa/10.10.30.1
-  # Stacks resolve .consul until the cutover removes it.
-  - server=/consul/10.10.20.10#8600
 
 komodo_host: https://komodo.ops.algebananazzzzz.com
 
