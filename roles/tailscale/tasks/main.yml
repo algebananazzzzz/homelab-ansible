@@ -28,12 +28,7 @@
     - net.ipv4.ip_forward
     - net.ipv6.conf.all.forwarding
 
-- name: Read the current preferences
-  ansible.builtin.command: tailscale debug prefs
-  register: tailscale_preferences
-  changed_when: false
-  check_mode: false
-
+# tailscale set only applies what differs, so running it every time is safe.
 - name: Advertise the subnet routes and the exit node
   ansible.builtin.command:
     argv:
@@ -41,8 +36,4 @@
       - set
       - --advertise-routes={{ tailscale_routes | join(',') }}
       - --advertise-exit-node={{ tailscale_exit_node | lower }}
-  vars:
-    tailscale_current: "{{ tailscale_preferences.stdout | from_json }}"
-    # Tailscale records the exit node as the two default routes.
-    tailscale_wanted_routes: "{{ (tailscale_routes + (['0.0.0.0/0', '::/0'] if tailscale_exit_node else [])) | sort }}"
-  when: tailscale_current.AdvertiseRoutes | default([], true) | sort != tailscale_wanted_routes
+  changed_when: false
