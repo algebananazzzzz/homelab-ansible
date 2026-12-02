@@ -30,3 +30,8 @@ router_forward_rules:
   - iifname "br-lab" oifname "br-lab" accept
   - iifname "br-lab" ip daddr { 10.0.0.0/8, 100.64.0.0/10, 172.16.0.0/12, 192.168.0.0/16 } drop
   - iifname "br-lab" meta nfproto ipv6 drop
+# Tailscale on mgmt-01 keeps tailnet source addresses, so replies to them must go back through it,
+# and exit-node traffic from the tailnet needs masquerading here.
+router_nat_sources: [10.10.0.0/16, 100.64.0.0/10]
+router_routes:
+  - { to: 100.64.0.0/10, via: 10.10.10.10, dev: br-mgmt, from: 10.10.0.0/16 }

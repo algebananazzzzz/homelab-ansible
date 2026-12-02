@@ -35,4 +35,4 @@ komodo_host: https://komodo.ops.algebananazzzzz.com
 
 tailscale_routes: [10.10.10.0/24, 10.10.20.0/24]
 tailscale_exit_node: true
-tailscale_snat: true
+tailscale_snat: false
