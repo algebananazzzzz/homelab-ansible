@@ -1,0 +1,12 @@
+---
+router_uplink: eth0
+router_nat_sources: [10.10.0.0/16]
+# Destinations VM traffic reaches with its own address instead of being masqueraded.
+router_nat_exclude: []
+router_forward_policy: accept
+# nft rule lines, in order.
+router_forward_rules: []
+router_input_rules: []
+# Each {to, via, dev, from?}, for networks that sit behind a VM. With from, traffic from that range
+# looks the route up in the main table ahead of any policy rule a VPN on this host installs.
+router_routes: []

@@ -1,0 +1,23 @@
+table ip homelab_nat {
+    chain postrouting {
+        type nat hook postrouting priority srcnat; policy accept;
+        ip saddr { {{ router_nat_sources | join(', ') }} } oifname "{{ router_uplink }}" {% if router_nat_exclude %}ip daddr != { {{ router_nat_exclude | join(', ') }} } {% endif %}masquerade
+    }
+}
+
+table inet homelab_router {
+    chain forward {
+        type filter hook forward priority filter; policy {{ router_forward_policy }};
+{% for rule in router_forward_rules %}
+        {{ rule }}
+{% endfor %}
+    }
+
+    # Covers every address of the hypervisor itself, including UGOS and the media apps.
+    chain input {
+        type filter hook input priority filter; policy accept;
+{% for rule in router_input_rules %}
+        {{ rule }}
+{% endfor %}
+    }
+}

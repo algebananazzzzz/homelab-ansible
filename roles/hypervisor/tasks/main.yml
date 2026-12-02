@@ -40,10 +40,10 @@
     value: "1"
     sysctl_file: /etc/sysctl.d/90-homelab-router.conf
 
-- name: Install the NAT and lab isolation rules
-  ansible.builtin.copy:
-    src: homelab-router.nft
-    dest: /etc/nftables.d/
+- name: Install the NAT and filter rules
+  ansible.builtin.template:
+    src: homelab-router.nft.j2
+    dest: /etc/nftables.d/homelab-router.nft
     validate: /usr/sbin/nft -c -f %s
   notify: Restart homelab-router
 
@@ -53,12 +53,27 @@
     dest: /etc/systemd/system/
   notify: Restart homelab-router
 
-- name: Enable the NAT and lab isolation rules
+- name: Enable the NAT and filter rules
   ansible.builtin.systemd_service:
     name: homelab-router.service
     enabled: true
     state: started
     daemon_reload: true
+
+- name: Install the routes through VMs
+  ansible.builtin.template:
+    src: homelab-routes.service.j2
+    dest: /etc/systemd/system/homelab-routes.service
+  when: router_routes | length > 0
+  notify: Restart homelab-routes
+
+- name: Enable the routes through VMs
+  ansible.builtin.systemd_service:
+    name: homelab-routes.service
+    enabled: true
+    state: started
+    daemon_reload: true
+  when: router_routes | length > 0
 
 - name: Create the image directory
   ansible.builtin.file:

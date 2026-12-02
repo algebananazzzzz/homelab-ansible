@@ -18,3 +18,16 @@ networks:
     dhcp_start: 10.10.30.100
     dhcp_end: 10.10.30.199
     domain: lab.home.arpa
+
+router_input_rules:
+  - iifname "br-lab" ct state established,related accept
+  - iifname "br-lab" udp dport 67 accept
+  - iifname "br-lab" drop
+# Lab VMs run code their owners control, so they get the internet and each other but nothing else at home.
+# Connections into the lab from other networks still work, because their replies are established traffic.
+router_forward_rules:
+  - iifname "br-lab" ct state established,related accept
+  # br_netfilter passes bridged frames through this hook, so this keeps lab VMs talking to each other.
+  - iifname "br-lab" oifname "br-lab" accept
+  - iifname "br-lab" ip daddr { 10.0.0.0/8, 100.64.0.0/10, 172.16.0.0/12, 192.168.0.0/16 } drop
+  - iifname "br-lab" meta nfproto ipv6 drop
