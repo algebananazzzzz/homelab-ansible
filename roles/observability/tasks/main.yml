@@ -1,0 +1,26 @@
+---
+# The Debian package enables and starts its service.
+- name: Install Node Exporter
+  ansible.builtin.apt:
+    name: prometheus-node-exporter
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Create the observability stack directory
+  ansible.builtin.file:
+    path: "{{ compose_root }}/observability"
+    state: directory
+
+- name: Write the observability stack
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "{{ compose_root }}/observability/{{ item }}"
+    mode: "0644"
+  loop: [compose.yml, fluent-bit.yaml, level.lua]
+  register: observability_stack
+
+- name: Start cAdvisor and Fluent Bit
+  community.docker.docker_compose_v2:
+    project_src: "{{ compose_root }}/observability"
+    wait: true
+    recreate: "{{ 'always' if observability_stack is changed else 'auto' }}"

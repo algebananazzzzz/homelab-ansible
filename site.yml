@@ -4,7 +4,6 @@
   tags: hypervisor
   roles:
     - hypervisor
-    - node_exporter
 
 - name: VMs
   hosts: vm:lab
@@ -50,9 +49,7 @@
   hosts: vm
   tags: agents
   roles:
-    - cadvisor
-    - fluent_bit
-    - node_exporter
+    - observability
 
 - name: Komodo Periphery
   hosts: vm
