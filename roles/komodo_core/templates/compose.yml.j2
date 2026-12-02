@@ -27,29 +27,23 @@ services:
       - "9120:9120/tcp"
     environment:
       TZ: Asia/Singapore
-      KOMODO_HOST: https://komodo.ops.home.arpa
+      KOMODO_HOST: {{ komodo_host }}
       KOMODO_TITLE: HomeLab
       KOMODO_DATABASE_ADDRESS: mongo:27017
       KOMODO_DATABASE_USERNAME: komodo
       KOMODO_DATABASE_PASSWORD: ${KOMODO_DATABASE_PASSWORD}
       KOMODO_JWT_SECRET: ${KOMODO_JWT_SECRET}
-      # Local admin is the way in while Authentik is down, since Authentik runs as a Komodo stack.
       KOMODO_LOCAL_AUTH: "true"
       KOMODO_INIT_ADMIN_USERNAME: admin
       KOMODO_INIT_ADMIN_PASSWORD: ${KOMODO_INIT_ADMIN_PASSWORD}
       KOMODO_DISABLE_LOCAL_USER_REGISTRATION: "true"
-      # New OIDC users start disabled until an admin enables them.
-      KOMODO_DISABLE_OIDC_USER_REGISTRATION: "false"
-      KOMODO_OIDC_ENABLED: "true"
-      KOMODO_OIDC_PROVIDER: https://sso.algebananazzzzz.com/application/o/komodo/
-      KOMODO_OIDC_CLIENT_ID: komodo
-      KOMODO_OIDC_CLIENT_SECRET: ${KOMODO_OIDC_CLIENT_SECRET}
+      # Management logins never depend on Authentik, which runs in the services zone.
+      KOMODO_OIDC_ENABLED: "false"
       KOMODO_RESOURCE_POLL_INTERVAL: 5-min
     labels: *komodo-skip
     volumes:
       - ./keys:/config/keys
       - ./backups:/backups
-      - /etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro
     restart: unless-stopped
 
 volumes:

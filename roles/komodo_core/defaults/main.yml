@@ -1,0 +1,3 @@
+---
+# The URL people open Komodo at; Komodo builds its links from it.
+komodo_host: ""

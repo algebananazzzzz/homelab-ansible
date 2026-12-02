@@ -49,8 +49,6 @@ internal_ca_key: "{{ lookup('ansible.builtin.env', 'INTERNAL_CA_KEY', default=un
 komodo_secrets:
   database_password: "{{ lookup('ansible.builtin.env', 'KOMODO_DATABASE_PASSWORD', default=undef()) }}"
   jwt_secret: "{{ lookup('ansible.builtin.env', 'KOMODO_JWT_SECRET', default=undef()) }}"
-  init_admin_password: "{{ lookup('ansible.builtin.env', 'KOMODO_INIT_ADMIN_PASSWORD', default=undef()) }}"
-  oidc_client_secret: "{{ lookup('ansible.builtin.env', 'KOMODO_OIDC_CLIENT_SECRET', default=undef()) }}"
   onboarding_key: "{{ lookup('ansible.builtin.env', 'PERIPHERY_ONBOARDING_KEY', default=undef()) }}"
 backup_secrets:
   restic_password: "{{ lookup('ansible.builtin.env', 'RESTIC_PASSWORD', default=undef()) }}"

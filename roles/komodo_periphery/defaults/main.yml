@@ -1,0 +1,3 @@
+---
+# Periphery dials out to Core, so Core needs no route into the VM's zone.
+komodo_core_address: ""

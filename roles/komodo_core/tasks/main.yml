@@ -1,16 +1,15 @@
 ---
 - name: Write the Komodo stack
-  ansible.builtin.copy:
-    src: compose.yml
-    dest: "{{ compose_root }}/komodo/"
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ compose_root }}/komodo/compose.yml"
 
 - name: Write the Komodo secrets
   ansible.builtin.copy:
     content: |
       KOMODO_DATABASE_PASSWORD={{ komodo_secrets.database_password }}
       KOMODO_JWT_SECRET={{ komodo_secrets.jwt_secret }}
-      KOMODO_INIT_ADMIN_PASSWORD={{ komodo_secrets.init_admin_password }}
-      KOMODO_OIDC_CLIENT_SECRET={{ komodo_secrets.oidc_client_secret }}
+      KOMODO_INIT_ADMIN_PASSWORD={{ admin_password }}
     dest: "{{ compose_root }}/komodo/.env"
     mode: "0600"
   no_log: true
@@ -27,7 +26,7 @@
     body_format: json
     body:
       username: admin
-      password: "{{ komodo_secrets.init_admin_password }}"
+      password: "{{ admin_password }}"
   register: komodo_login
   until: komodo_login.status == 200
   retries: 30

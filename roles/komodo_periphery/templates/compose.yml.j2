@@ -6,7 +6,7 @@ services:
     image: ghcr.io/moghtech/komodo-periphery:2.3.3
     init: true
     environment:
-      PERIPHERY_CORE_ADDRESS: ws://komodo.service.consul:9120
+      PERIPHERY_CORE_ADDRESS: {{ komodo_core_address }}
       PERIPHERY_CONNECT_AS: {{ inventory_hostname }}
       PERIPHERY_ONBOARDING_KEY: ${PERIPHERY_ONBOARDING_KEY}
       PERIPHERY_ROOT_DIRECTORY: /etc/komodo
