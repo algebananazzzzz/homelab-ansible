@@ -1,6 +1,7 @@
 ---
-# -e via_lan=true while the workstation has no Tailscale route to 10.10.10.0/24, such as on a fresh build.
-ansible_host: "{{ '192.168.50.39' if via_lan | default(false) | bool else '10.10.10.1' }}"
+# 10.10.10.1 is reached through mgmt-01's Tailscale route. Without one, such as on a fresh build,
+# pass -e hv01_address=192.168.50.39 on the home LAN or hv-01's own Tailscale address.
+ansible_host: "{{ hv01_address | default('10.10.10.1') }}"
 ansible_port: 2222
 
 networks:
