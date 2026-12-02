@@ -1,3 +1,3 @@
 ---
 # Periphery dials out to Core, so Core needs no route into the VM's zone.
-komodo_core_address: ""
+komodo_core_address: "{{ undef(hint='komodo_core_address is required') }}"

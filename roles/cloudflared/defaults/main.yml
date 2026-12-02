@@ -1,6 +1,6 @@
 ---
-cloudflared_account_id: ""
-cloudflared_tunnel_id: ""
+cloudflared_account_id: "{{ undef(hint='cloudflared_account_id is required') }}"
+cloudflared_tunnel_id: "{{ undef(hint='cloudflared_tunnel_id is required') }}"
 # Where every listed hostname is sent; anything else gets a 404 from cloudflared itself.
-cloudflared_origin: ""
+cloudflared_origin: "{{ undef(hint='cloudflared_origin is required') }}"
 cloudflared_ingress: []
